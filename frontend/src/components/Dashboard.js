@@ -90,70 +90,122 @@ const Dashboard = () => {
         </div>
         
         {stats?.upcoming_events?.length > 0 ? (
-          <div className="overflow-x-auto">
-            <table className="table">
-              <thead>
-                <tr>
-                  <th>Event</th>
-                  <th>Category</th>
-                  <th>Venue</th>
-                  <th>Date & Time</th>
-                  <th>Price</th>
-                  <th>Tickets</th>
-                </tr>
-              </thead>
-              <tbody>
-                {stats.upcoming_events.slice(0, 10).map((event) => (
-                  <tr key={event.id}>
-                    <td>
-                      <div className="flex items-center">
-                        {event.poster_url && (
-                          <img
-                            src={`${BACKEND_URL}${event.poster_url}`}
-                            alt={event.title}
-                            className="w-12 h-12 rounded-lg object-cover mr-3"
-                          />
-                        )}
-                        <div>
-                          <div className="font-medium text-gray-900">{event.title}</div>
-                          <div className="text-sm text-gray-600">
-                            {event.description.substring(0, 50)}...
+          <div className="space-y-4">
+            {/* Desktop Table View */}
+            <div className="hidden lg:block overflow-x-auto">
+              <table className="table">
+                <thead>
+                  <tr>
+                    <th>Event</th>
+                    <th>Category</th>
+                    <th>Venue</th>
+                    <th>Date & Time</th>
+                    <th>Price</th>
+                    <th>Tickets</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {stats.upcoming_events.slice(0, 10).map((event) => (
+                    <tr key={event.id}>
+                      <td>
+                        <div className="flex items-center">
+                          {event.poster_url && (
+                            <img
+                              src={`${BACKEND_URL}${event.poster_url}`}
+                              alt={event.title}
+                              className="w-12 h-12 rounded-lg object-cover mr-3"
+                            />
+                          )}
+                          <div>
+                            <div className="font-medium text-gray-900">{event.title}</div>
+                            <div className="text-sm text-gray-600">
+                              {event.description.substring(0, 50)}...
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    </td>
-                    <td>
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                        {event.category_name}
-                      </span>
-                    </td>
-                    <td>
-                      <div>
-                        <div className="font-medium text-gray-900">{event.venue_name}</div>
-                        <div className="text-sm text-gray-600">{event.venue_address}</div>
-                      </div>
-                    </td>
-                    <td>
-                      <div>
-                        <div className="font-medium text-gray-900">{formatDate(event.date)}</div>
-                        <div className="text-sm text-gray-600">{event.time}</div>
-                      </div>
-                    </td>
-                    <td className="font-medium text-gray-900">${event.ticket_price}</td>
-                    <td>
-                      <div>
-                        <div className="font-medium text-gray-900">
-                          {event.tickets_available} available
+                      </td>
+                      <td>
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                          {event.category_name}
+                        </span>
+                      </td>
+                      <td>
+                        <div>
+                          <div className="font-medium text-gray-900">{event.venue_name}</div>
+                          <div className="text-sm text-gray-600">{event.venue_address}</div>
                         </div>
-                        <div className="text-sm text-gray-600">
-                          {event.tickets_sold} sold / {event.capacity} total
+                      </td>
+                      <td>
+                        <div>
+                          <div className="font-medium text-gray-900">{formatDate(event.date)}</div>
+                          <div className="text-sm text-gray-600">{event.time}</div>
+                        </div>
+                      </td>
+                      <td className="font-medium text-gray-900">${event.ticket_price}</td>
+                      <td>
+                        <div>
+                          <div className="font-medium text-gray-900">
+                            {event.tickets_available} available
+                          </div>
+                          <div className="text-sm text-gray-600">
+                            {event.tickets_sold} sold / {event.capacity} total
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Mobile Card View */}
+            <div className="lg:hidden space-y-4">
+              {stats.upcoming_events.slice(0, 10).map((event) => (
+                <div key={event.id} className="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
+                  <div className="flex items-start space-x-3">
+                    {event.poster_url && (
+                      <img
+                        src={`${BACKEND_URL}${event.poster_url}`}
+                        alt={event.title}
+                        className="w-12 h-12 rounded-lg object-cover flex-shrink-0"
+                      />
+                    )}
+                    <div className="flex-1 min-w-0">
+                      <h3 className="font-medium text-gray-900 truncate">{event.title}</h3>
+                      <p className="text-sm text-gray-600 mt-1 line-clamp-2">
+                        {event.description.substring(0, 80)}...
+                      </p>
+                      
+                      <div className="mt-3 grid grid-cols-2 gap-2 text-sm">
+                        <div>
+                          <span className="text-gray-500">Category:</span>
+                          <div className="mt-1">
+                            <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-800">
+                              {event.category_name}
+                            </span>
+                          </div>
+                        </div>
+                        
+                        <div>
+                          <span className="text-gray-500">Price:</span>
+                          <div className="text-gray-900 font-medium">${event.ticket_price}</div>
+                        </div>
+                        
+                        <div>
+                          <span className="text-gray-500">Date:</span>
+                          <div className="text-gray-900">{formatDate(event.date)}</div>
+                        </div>
+                        
+                        <div>
+                          <span className="text-gray-500">Available:</span>
+                          <div className="text-gray-900">{event.tickets_available} tickets</div>
                         </div>
                       </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         ) : (
           <div className="text-center py-8 text-gray-500">
